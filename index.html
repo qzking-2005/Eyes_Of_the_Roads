@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>路瞳 | 边云协同道路异常检测系统</title>
+  <meta name="description" content="上传视频后，查看开发板前端分析过程，并同步接收后端复核结果。">
+  <link rel="stylesheet" href="./codes/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <nav class="topbar">
+        <div class="brand-block">
+          <span class="brand-mark">LT</span>
+          <div>
+            <p class="eyebrow">Edge + Cloud Monitoring</p>
+            <h1>路瞳</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a class="ghost-link" href="#workflow">系统流程</a>
+          <a class="ghost-link" href="#monitor">实时监控</a>
+          <a class="ghost-link" href="#feedback">复核反馈</a>
+        </div>
+      </nav>
+
+      <section class="hero-panel">
+        <div class="hero-copy">
+          <p class="hero-kicker">边云协同的道路异常行为智能检测系统</p>
+          <h2>上传视频，板端开始分析，网页同步看到处理过程与后端结论。</h2>
+          <p class="hero-text">
+            这版网页先聚焦三个核心能力：任务发起、板端分析过程可视化、后端复核结果同步展示。
+            后续我们再把真实接口接到中转服务器和开发板上。
+          </p>
+
+          <div class="hero-actions">
+            <label class="primary-button" for="videoInput">选择视频</label>
+            <input id="videoInput" type="file" accept="video/*" hidden>
+            <button id="simulateButton" class="secondary-button" type="button">开始演示</button>
+          </div>
+
+          <div class="meta-grid">
+            <article class="meta-card">
+              <span class="meta-label">当前状态</span>
+              <strong id="globalStatus">等待任务</strong>
+            </article>
+            <article class="meta-card">
+              <span class="meta-label">边端设备</span>
+              <strong>Jetson Orin Nano Super</strong>
+            </article>
+            <article class="meta-card">
+              <span class="meta-label">后端方式</span>
+              <strong>事件包 + 视频复核</strong>
+            </article>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="./Pictures/back_ground.png" alt="系统主视觉">
+          <div class="hero-glass">
+            <span class="signal-dot"></span>
+            <span>处理中枢已联机</span>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main class="content">
+      <section class="section-grid" id="monitor">
+        <article class="monitor-panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-tag">Live Edge View</p>
+              <h3>板端分析过程</h3>
+            </div>
+            <div class="panel-state">
+              <span class="signal-dot small"></span>
+              <span id="streamState">等待视频</span>
+            </div>
+          </div>
+
+          <div class="monitor-stage">
+            <img id="monitorImage" src="./Pictures/analyze.png" alt="板端分析画面">
+            <div class="overlay-frame frame-a"></div>
+            <div class="overlay-frame frame-b"></div>
+            <div class="overlay-risk">可疑区域</div>
+            <div class="stage-caption">
+              <span id="videoName">尚未加载视频</span>
+              <span id="frameState">Frame -- / Risk --</span>
+            </div>
+          </div>
+
+          <div class="monitor-metrics">
+            <article>
+              <span>当前帧</span>
+              <strong id="metricFrame">--</strong>
+            </article>
+            <article>
+              <span>前端状态</span>
+              <strong id="metricRisk">normal</strong>
+            </article>
+            <article>
+              <span>事件阶段</span>
+              <strong id="metricPhase">idle</strong>
+            </article>
+            <article>
+              <span>上传模式</span>
+              <strong>clip + json</strong>
+            </article>
+          </div>
+        </article>
+
+        <aside class="control-panel">
+          <section class="control-card">
+            <p class="panel-tag">Task Launcher</p>
+            <h3>任务入口</h3>
+            <div class="form-stack">
+              <div class="fake-input" id="selectedFileLabel">未选择视频文件</div>
+              <button id="launchButton" class="primary-button block" type="button">提交到板端</button>
+            </div>
+            <ul class="note-list">
+              <li>当前为静态演示页，先模拟任务发起过程。</li>
+              <li>后续可接入中转服务器，统一调度开发板与后端。</li>
+              <li>网页将显示板端处理画面与后端反馈结果。</li>
+            </ul>
+          </section>
+
+          <section class="control-card" id="feedback">
+            <p class="panel-tag">Backend Review</p>
+            <h3>后端反馈结果</h3>
+            <div class="result-card" id="resultCard">
+              <span class="result-level">未开始</span>
+              <h4 id="resultTitle">等待事件包</h4>
+              <p id="resultText">当边端生成事件 clip 与逐帧区域标注后，后端将在这里返回复核结果。</p>
+            </div>
+            <div class="timeline" id="eventTimeline">
+              <div class="timeline-item active">
+                <span class="timeline-badge">1</span>
+                <div>
+                  <strong>视频待上传</strong>
+                  <p>选择视频后提交给板端任务队列。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </section>
+
+      <section class="feature-strip" id="workflow">
+        <article class="feature-card visual-card">
+          <img src="./Pictures/fuhe.png" alt="后端复核示意图">
+        </article>
+        <article class="feature-card">
+          <p class="panel-tag">Workflow</p>
+          <h3>系统流程</h3>
+          <ol class="workflow-list">
+            <li>网页上传视频并发起任务。</li>
+            <li>开发板执行检测、跟踪、数学风险判别与光流判别。</li>
+            <li>前端生成 clip、frame regions 与事件包 JSON。</li>
+            <li>后端对事件视频与逐帧关注区域进行复核。</li>
+            <li>网页同步展示分析过程与最终风险反馈。</li>
+          </ol>
+        </article>
+        <article class="feature-card">
+          <p class="panel-tag">Packet Design</p>
+          <h3>事件包结构</h3>
+          <ul class="packet-list">
+            <li><code>event_clip.mp4</code>：原始事件视频</li>
+            <li><code>frame_regions</code>：每帧可疑区域</li>
+            <li><code>frame_annotations</code>：逐帧 bbox 与状态</li>
+            <li><code>attention.summary</code>：事件级注意区域摘要</li>
+            <li><code>upload</code>：中转上传预留元信息</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="./codes/app.js"></script>
+</body>
+</html>
